@@ -1,24 +1,8 @@
 import { memo } from "react"
-import {
-  DollarSign,
-  Users,
-  ShoppingCart,
-  Eye,
-  ArrowUpRight,
-  ArrowDownRight,
-} from "lucide-react"
+import { DollarSign, Users, ShoppingCart, Eye, ArrowUpRight, ArrowDownRight,} from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  Tooltip,
-  ResponsiveContainer,
-  Legend,
-} from "recharts"
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend,} from "recharts"
 import OrdersTable from "@/components/Layout/OrdersTable"
-
 
 const stats = [
   {
@@ -58,6 +42,7 @@ const stats = [
     bg: "bg-orange-100",
   },
 ]
+
 const revenueData = [
   { month: "Jan", revenue: 40000, expenses: 22400 },
   { month: "Feb", revenue: 30900, expenses: 13998 },
@@ -73,12 +58,6 @@ const revenueData = [
   { month: "Dec", revenue: 52300, expenses: 50000 },
 ]
 
-const slaesByCategory = [
-  { category: "Electronics", sales: "45%" },
-  { category: "Clothings", sales: "30%" },
-  { category: "Books", sales: "15%" },
-  { category: "Others", sales: "10%" }
-]
 
 const Dashboard = () => {
   return (
@@ -241,7 +220,7 @@ const Dashboard = () => {
                 {/* Left Side */}
                 <div>
                   <h2 className="text-2xl font-semibold">
-                    Revenue Overview
+                    Recent Orders
                   </h2>
                   <p className="text-sm text-gray-500 font-medium">
                     Latest customer orders
@@ -250,7 +229,7 @@ const Dashboard = () => {
 
                 {/* Right Side */}
                 <div className="flex gap-4 text-sm font-medium text-gray-500">
-                  <span className="text-blue-700">View all</span>
+                  <span className="text-blue-700 hover:cursor-pointer">View all</span>
                 </div>
 
               </div>
