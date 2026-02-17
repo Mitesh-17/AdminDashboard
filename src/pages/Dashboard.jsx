@@ -13,11 +13,12 @@ import {
   Bar,
   XAxis,
   YAxis,
-  CartesianGrid,
   Tooltip,
   ResponsiveContainer,
   Legend,
 } from "recharts"
+import OrdersTable from "@/components/Layout/OrdersTable"
+
 
 const stats = [
   {
@@ -56,7 +57,7 @@ const stats = [
     color: "text-orange-600",
     bg: "bg-orange-100",
   },
-] 
+]
 const revenueData = [
   { month: "Jan", revenue: 40000, expenses: 22400 },
   { month: "Feb", revenue: 30900, expenses: 13998 },
@@ -73,10 +74,10 @@ const revenueData = [
 ]
 
 const slaesByCategory = [
-  {category : "Electronics" , sales : "45%"},
-  {category : "Clothings" , sales : "30%"},
-  {category : "Books" , sales : "15%"},
-  {category : "Others" , sales : "10%"}
+  { category: "Electronics", sales: "45%" },
+  { category: "Clothings", sales: "30%" },
+  { category: "Books", sales: "15%" },
+  { category: "Others", sales: "10%" }
 ]
 
 const Dashboard = () => {
@@ -183,7 +184,7 @@ const Dashboard = () => {
                         borderRadius: "8px",
                         border: "1px solid #e5e7eb",
                       }}
-                    />  
+                    />
 
 
                     <Bar
@@ -226,11 +227,67 @@ const Dashboard = () => {
               </p>
             </CardContent>
           </Card>
-
         </div>
       </div>
 
+      <div className="mt-7">
+        <div className="flex gap-6">
 
+          {/* Card 1 */}
+          <Card className="border-none bg-white shadow-sm w-[100vw]">
+            <CardHeader>
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+
+                {/* Left Side */}
+                <div>
+                  <h2 className="text-2xl font-semibold">
+                    Revenue Overview
+                  </h2>
+                  <p className="text-sm text-gray-500 font-medium">
+                    Latest customer orders
+                  </p>
+                </div>
+
+                {/* Right Side */}
+                <div className="flex gap-4 text-sm font-medium text-gray-500">
+                  <span className="text-blue-700">View all</span>
+                </div>
+
+              </div>
+            </CardHeader>
+
+            <CardContent>
+              <div className="w-full">
+                <OrdersTable />
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Card 2 */}
+          <Card className="border-none bg-white shadow-sm">
+            <CardHeader>
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+
+                <div>
+                  <h2 className="text-2xl font-semibold">
+                    Sales by Category
+                  </h2>
+                  <p className="text-sm text-gray-500">
+                    Product distribution
+                  </p>
+                </div>
+              </div>
+            </CardHeader>
+
+            <CardContent>
+              <p className="text-gray-600">
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Et, quo.
+                Facere temporibus perferendis dolorem recusandae dolore.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
     </div>
   )
 }
