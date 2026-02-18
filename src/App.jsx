@@ -22,7 +22,7 @@ const App = () => {
           {/* Header */}
           <Header toggleSidebar={toggleSidebar} />
 
-          {/* Main content */}
+          {/* Main Content */}
           <main className="flex-1 p-6 overflow-auto">
             <Dashboard />
           </main>
