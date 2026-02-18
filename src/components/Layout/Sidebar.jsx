@@ -14,17 +14,18 @@ import {
     ChartColumnIncreasing,
 } from "lucide-react";
 
-const Sidebar = ({ isOpen }) => {
+const Sidebar = ({ isOpen, activePage, setActivePage }) => {
+
     const menuItems = [
-        { name: "Analytics", icon: ChartColumnIncreasing },
-        { name: "Users", icon: Users },
-        { name: "E-Commerce", icon: BriefcaseBusiness },
-        { name: "Inventory", icon: Package },
-        { name: "Transactions", icon: Package2 },
-        { name: "Messages", icon: MessageSquare },
-        { name: "Calendar", icon: Calendar },
-        { name: "Reports", icon: FileText },
-        { name: "Settings", icon: Settings },
+        { name: "Analytics", key: "analytics", icon: ChartColumnIncreasing },
+        { name: "Users", key: "users", icon: Users },
+        { name: "E-Commerce", key: "ecommerce", icon: BriefcaseBusiness },
+        { name: "Inventory", key: "inventory", icon: Package },
+        { name: "Transactions", key: "transactions", icon: Package2 },
+        { name: "Messages", key: "messages", icon: MessageSquare },
+        { name: "Calendar", key: "calendar", icon: Calendar },
+        { name: "Reports", key: "reports", icon: FileText },
+        { name: "Settings", key: "settings", icon: Settings },
     ];
 
     return (
@@ -47,7 +48,7 @@ const Sidebar = ({ isOpen }) => {
 
             {/* Dashboard Highlight */}
             {isOpen && (
-                <div className="m-5 hover:cursor-pointer " onClick={() => alert("Div Clicked")}>
+                <div className="m-5 hover:cursor-pointer " onClick={() => setActivePage("dashboard")}>
                     <div className="flex items-center justify-between bg-gradient-to-r from-blue-500 to-purple-600 text-white px-4 py-3 rounded-xl">
                         <div className="flex items-center gap-3">
                             <LayoutDashboard size={20} />
@@ -65,11 +66,17 @@ const Sidebar = ({ isOpen }) => {
                     return (
                         <li
                             key={index}
-                            className="flex items-center gap-3 px-3 py-2 rounded-lg cursor-pointer text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+                            onClick={() => setActivePage(item.key)}
+                            className={`flex items-center gap-3 px-3 py-2 rounded-lg cursor-pointer transition
+                            ${activePage === item.key
+                                    ? "bg-blue-100 dark:bg-slate-800 text-blue-600 dark:text-white"
+                                    : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                                }`}
                         >
                             <Icon size={18} />
                             {isOpen && <span className="text-sm font-medium">{item.name}</span>}
                         </li>
+
                     );
                 })}
             </ul>
